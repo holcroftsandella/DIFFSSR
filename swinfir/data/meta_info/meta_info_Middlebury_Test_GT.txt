@@ -1,0 +1,5 @@
+cloth2_hr0.png
+motorcycle_hr0.png
+piano_hr0.png
+pipes_hr0.png
+sword2_hr0.png

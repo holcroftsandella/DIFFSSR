@@ -1,0 +1,74 @@
+name: DIFFSSR_SSRx4
+model_type: SwinFIRSSRModel
+scale: 4
+num_gpu: auto
+manual_seed: 0
+
+# dataset and data loader settings
+datasets:
+  test_1:
+    name: KITTI2012
+    type: StereoSRImageDataset
+    dataroot_gt: datasets/StereoSR/test/KITTI2012/hr
+    dataroot_lq: datasets/StereoSR/test/KITTI2012/lr_x4
+    meta_info_file: swinfir/data/meta_info/meta_info_KITTI2012_Test_GT.txt
+    io_backend:
+      type: disk
+
+  test_2:
+    name: KITTI2015
+    type: StereoSRImageDataset
+    dataroot_gt: datasets/StereoSR/test/KITTI2015/hr
+    dataroot_lq: datasets/StereoSR/test/KITTI2015/lr_x4
+    meta_info_file: swinfir/data/meta_info/meta_info_KITTI2015_Test_GT.txt
+    io_backend:
+      type: disk
+
+  test_3:
+    name: Middlebury
+    type: StereoSRImageDataset
+    dataroot_gt: datasets/StereoSR/test/Middlebury/hr
+    dataroot_lq: datasets/StereoSR/test/Middlebury/lr_x4
+    meta_info_file: swinfir/data/meta_info/meta_info_Middlebury_Test_GT.txt
+    io_backend:
+      type: disk
+
+  test_4:
+    name: Flickr1024
+    type: StereoSRImageDataset
+    dataroot_gt: datasets/StereoSR/test/Flickr1024/hr
+    dataroot_lq: datasets/StereoSR/test/Flickr1024/lr_x4
+    meta_info_file: swinfir/data/meta_info/meta_info_Flickr1024_Test_GT.txt
+    io_backend:
+      type: disk
+
+
+# network structures
+network_g:
+  type: DIFFSSR
+  upscale: 4
+  in_chans: 3
+  window_size: 16
+  img_range: 1.
+  depths: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  embed_dim: 180
+  num_heads: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+  mlp_ratio: 2
+  resi_connection: '1conv'
+
+# path
+path:
+  pretrain_network_g: ./experiments/pretrained_models/DIFFSSR_SSRx4.pth
+  strict_load_g: false
+  param_key_g: 'params_ema'
+
+# validation settings
+val:
+  save_img: true
+  suffix: ~  # add suffix to saved images, if None, use exp name
+
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 4
+      test_y_channel: false
